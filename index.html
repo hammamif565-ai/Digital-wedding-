@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة زفاف فاخرة</title>
+    <!-- استيراد خطوط عربية فاخرة من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@1&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f0f11;
+            --gold-light: #f3e5ab;
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: var(--bg-dark);
+            font-family: 'Tajawal', sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- 1. تأثير المظروف (Envelope Wrapper) --- */
+        .envelope-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: transform 1s ease-in-out, opacity 0.8s ease-in-out;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #111;
+            border: 2px solid #bf953f;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        /* الختم الشمعي أو الزر الذهبي لفتح المظروف */
+        .wax-seal {
+            width: 70px;
+            height: 70px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #000;
+            font-size: 12px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+/* حاوية المظروف ثلاثي الأبعاد */
+.envelope-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    perspective: 1000px; /* تفعيل البعد الثالث */
+    transition: opacity 0.5s ease 1.5s, pointer-events 0s ease 2s;
+}
+
+.envelope-3d {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: #16161a;
+    border: 1px solid rgba(191, 149, 63, 0.2);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+}
+
+/* الغطاء العلوي للمظروف */
+.flap-3d {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #1f1f24;
+    transform-origin: top;
+    z-index: 3;
+    transition: transform 0.6s ease 0.2s;
+}
+
+/* جيب المظروف السفلي */
+.pocket-3d {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid #1a1a1e;
+    z-index: 4;
+}
+
+/* الرسالة المصغرة بالداخل التي ستنزلق */
+.letter-preview {
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    width: 270px;
+    height: 180px;
+    background: radial-gradient(circle, #222 0%, #111 100%);
+    border: 1px solid #bf953f;
+    border-radius: 4px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.8s ease 0.7s;
+}
+
+/* الختم الشمعي الفاخر */
+.wax-seal-3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 65px;
+    height: 65px;
+    background: var(--gold-gradient);
+    border-radius: 50%;
+    color: #000;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease 0.1s;
+}
+
+/* تأثيرات الحركة عند التفعيل (Trigger Classes) */
+.envelope-container.open .flap-3d {
+    transform: rotateX(180deg); /* فتح الغطاء للأعلى */
+    z-index: 1; /* إنقاص الطبقة لكي تظهر البطاقة فوقه */
+}
+
+.envelope-container.open .wax-seal-3d {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope-container.open .letter-preview {
+    transform: translateY(-120px) scale(1.05); /* انزلاق البطاقة للأعلى */
+}
+
+.envelope-container.open {
+    opacity: 0;
+    pointer-events: none; /* إخفاء المظروف بالكامل بعد انتهاء الحركة */
+}
+
+        /* خروج المظروف عند الفتح */
+        .envelope-wrapper.open {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+/* تأثير الليزر الذهبي البراق */
+.laser-glow {
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(to right, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    overflow: hidden;
+}
+
+/* شريط الليزر الذي يمر فوق النص */
+.laser-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.6) 50%,
+        rgba(255, 255, 255, 0) 100__
+    );
+    transform: skewX(-25deg); /* إمالة الشريط ليشبه الليزر */
+    animation: shineLaser 4s infinite ease-in-out;
+}
+
+@keyframes shineLaser {
+    0% {
+        left: -150%;
+    }
+    50%, 100% {
+        left: 150%;
+    }
+}
+
+        /* --- 2. محتوى الدعوة الرئيسي --- */
+        .invitation-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 30px 20px;
+            text-align: center;
+            background: radial-gradient(circle, #1a1a24 0%, #0f0f11 100%);
+            border: 1px solid #332711;
+            margin: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        h1.names {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #a6a6a6;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        /* --- 3. العداد التنازلي والساعة الفاخرة --- */
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(191, 149, 63, 0.3);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .timer-display {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .time-unit .number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .time-unit .label {
+            font-size: 0.75rem;
+            color: #8e8e93;
+            margin-top: 5px;
+        }
+
+        /* الساعة الدائرية الكلاسيكية الجذابة */
+        .clock-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            border-top: 1px dashed rgba(191, 149, 63, 0.2);
+            padding-top: 15px;
+        }
+        
+        .digital-clock {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            letter-spacing: 1px;
+        }
+
+        /* --- 4. الأزرار التفاعلية الفاخرة --- */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-gold {
+            background: transparent;
+            border: 1px solid #bf953f;
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(191, 149, 63, 0.4);
+        }
+                /* --- قسم برنامج الزفاف الأنيق --- */
+        .wedding-program {
+            margin: 35px 0;
+            text-align: right;
+            padding: 0 10px;
+        }
+
+        .program-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            text-align: center;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+        }
+
+        .timeline {
+            position: relative;
+            border-right: 2px solid rgba(191, 149, 63, 0.3);
+            margin-right: 20px;
+            padding-right: 20px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        /* النقطة الذهبية المضيئة */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            right: -27px;
+            width: 12px;
+            height: 12px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--gold-light);
+        }
+
+        .timeline-time {
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .timeline-event {
+            font-size: 1rem;
+            color: #e5e5e5;
+        }
+#goldParticles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1; /* خلف المحتوى وأمام الخلفية السوداء */
+}
+.invitation-container {
+    position: relative;
+    z-index: 10; /* لضمان بقاء النصوص والأزرار قابلة للضغط فوق التأثير */
+}
+
+    </style>
+</head>
+<body>
+<canvas id="goldParticles"></canvas>
+
+    <!-- 1. المظروف الورقي التفاعلي -->
+   <div class="envelope-container" id="envelopeContainer" onclick="open3DEnvelope()">
+    <div class="envelope-3d">
+        <div class="flap-3d"></div>
+        <div class="pocket-3d"></div>
+        <div class="letter-preview">
+            <h2 style="font-family: 'Amiri', serif; color: #bf953f; font-size: 1.2rem; margin: 0;">دعوة زفاف ملكية</h2>
+            <p style="color: #fff; font-size: 0.8rem; margin: 5px 0 0 0;">محمد & مريم</p>
+        </div>
+        <div class="wax-seal-3d">انقر للفتح</div>
+    </div>
+</div>
+
+
+    <!-- 2. محتوى الدعوة الفاخرة -->
+    <div class="invitation-container">
+        <p style="color: #bf953f; font-size: 1.1rem;">الحمد لله الذي بنعمته تتم الصالحات</p>
+      <p id="welcomeGuest" style="color: var(--gold-light); font-size: 1rem; font-weight: bold; margin-bottom: 5px;"></p>
+<h1 class="names laser-glow">محمد & مريم</h1>
+
+      
+        <p class="tagline">نتشرف بدعوتكم لحضور حفل زفافنا</p>
+        
+        <hr style="border: 0; border-top: 1px solid #332711; width: 60%;">
+
+        <p style="margin-top: 20px; color: #e5e5e5;">السبت، 12 سبتمبر 2026</p>
+        <p style="color: #a6a6a6; font-size: 0.9rem;">بقاعة الأفراح والمؤتمرات - مدنين</p>
+
+        <!-- 3. العداد التنازلي والساعة -->
+        <div class="countdown-box">
+            <div class="timer-display">
+                <div class="time-unit"><span class="number" id="days">00</span><span class="label">أيام</span></div>
+                <div class="time-unit"><span class="number" id="hours">00</span><span class="label">ساعات</span></div>
+                <div class="time-unit"><span class="number" id="minutes">00</span><span class="label">دقائق</span></div>
+                <div class="time-unit"><span class="number" id="seconds">00</span><span class="label">ثواني</span></div>
+            </div>
+            
+            <div class="clock-wrapper">
+                <div class="digital-clock" id="digitalClock">00:00:00 م</div>
+            </div>
+        </div>
+        <!-- قسم برنامج الزفاف المضاف -->
+        <div class="wedding-program">
+            <h2 class="program-title">برنامج الحفل</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-time">07:00 مساءً</span>
+                    <span class="timeline-event">استقبال الضيوف الكرام وبدء التوافد</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">08:30 مساءً</span>
+                    <span class="timeline-event">دخول العرسان الملكي (الزفة)</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">09:30 مساءً</span>
+                    <span class="timeline-event">عقد القران ومشاركة الفرحة</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">10:30 مساءً</span>
+                    <span class="timeline-event">تقطيع كعكة الزفاف وتقديم العشاء</span>
+                </div>
+            </div>
+        </div>
+<p id="guestSeats" style="color: #a6a6a6; font-size: 0.85rem; font-style: italic; margin-bottom: 20px;"></p>
+
+        <!-- 4. أزرار التفاعل الاستثمارية -->
+        <div class="btn-group">
+            <a href="https://maps.google.com" target="_blank" class="btn-gold">📍 موقع القاعة عبر الخريطة</a>
+            <a href="https://wa.me/216xxxxxxxx?text=أتشرف%20بتأكيد%20حضوري%20لحفل%20الزفاف" target="_blank" class="btn-gold">✉️ تأكيد الحضور (RSVP) عبر واتساب</a>
+            <a href="#" id="addToCalendarBtn" target="_blank" class="btn-gold">🗓️ حفظ تاريخ الحفل في تقويمي</a>
+
+        </div>
+    </div>
+
+    <script>
+      function open3DEnvelope() {
+    const container = document.getElementById('envelopeContainer');
+    container.classList.add('open');
+    
+    // تشغيل تأثير الغبار الذهبي أو الموسيقى هنا فور الفتح إذا رغبت
+}
+
+        // دالة فتح المظروف
+        function openEnvelope() {
+            document.getElementById('envelopeWrapper').classList.add('open');
+        }
+window.onload = function() {
+    // قراءة البيانات من الرابط
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestName = urlParams.get('guest');
+    const seatsCount = urlParams.get('seats');
+
+    const welcomeElement = document.getElementById('welcomeGuest');
+    const seatsElement = document.getElementById('guestSeats');
+    const rsvpBtn = document.getElementById('rsvpButton'); // تأكد من إضافة id="rsvpButton" لزر الواتساب الخاص بك
+
+    if (guestName) {
+        welcomeElement.innerText = `مرحباً بك عائلة ${guestName} الكرام`;
+        
+        if (seatsCount) {
+            seatsElement.innerText = `* هذه الدعوة مخصصة لعدد ${seatsCount} أفراد`;
+        }
+
+        // تخصيص رسالة الواتساب تلقائياً باسم الضيف لتسهيل الفرز والتنظيم
+        if (rsvpBtn) {
+            const baseText = `أتشرف بتأكيد حضور عائلة ${guestName} لحفل الزفاف الملكي`;
+            const encodedText = encodeURIComponent(baseText);
+            rsvpBtn.href = `https://wa.me/216xxxxxxxx?text=${encodedText}`; // ضع رقم هاتف العرسان هنا
+        }
+    } else {
+        // نص افتراضي في حال كان الرابط عاماً بدون اسم
+        welcomeElement.innerText = `مرحباً بكم منورين فرحتنا`;
+    }
+};
+
+        // تحديد تاريخ الحفل المستهدف (12 سبتمبر 2026)
+        const targetDate = new Date("September 12, 2026 19:00:00").getTime();
+
+        // تحديث العداد والساعة كل ثانية
+        const timerInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            // حساب الأيام والساعات والدقائق والثواني
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            // عرض النتيجة في العناصر
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+
+            // إذا انتهى الوقت
+            if (difference < 0) {
+                clearInterval(timerInterval);
+                document.querySelector(".timer-display").innerHTML = "<h3>بدأ الحفل! أنستونا</h3>";
+            }
+
+            // تحديث الساعة الرقمية الحالية كقطعة جمالية مكملة
+            const currentTime = new Date();
+            let hoursClock = currentTime.getHours();
+            const minutesClock = currentTime.getMinutes();
+            const secondsClock = currentTime.getSeconds();
+            const ampm = hoursClock >= 12 ? 'مساءً' : 'صباحاً';
+            
+            hoursClock = hoursClock % 12;
+            hoursClock = hoursClock ? hoursClock : 12; // الساعة 0 تصبح 12
+            
+            const strMinutes = minutesClock < 10 ? '0' + minutesClock : minutesClock;
+            const strSeconds = secondsClock < 10 ? '0' + secondsClock : secondsClock;
+            
+            document.getElementById("digitalClock").innerText = `${hoursClock}:${strMinutes}:${strSeconds} ${ampm}`;
+
+        }, 1000);
+        const canvas = document.getElementById('goldParticles');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particlesArray = [];
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height - canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedY = Math.random() * 1 + 0.5;
+        this.weight = Math.random() * 0.5;
+    }
+    update() {
+        this.y += this.speedY;
+        if (this.y > canvas.height) {
+            this.y = 0 - Math.random() * 100;
+            this.x = Math.random() * canvas.width;
+        }
+    }
+    draw() {
+        ctx.fillStyle = 'rgba(252, 246, 186, 0.6)'; // لون ذهبي شفاف ومضيء
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function initParticles() {
+    for (let i = 0; i < 50; i++) { // 50 حبيبة لضمان الخفة والأناقة بدون تشتيت
+        particlesArray.push(new Particle());
+    }
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].update();
+        particlesArray[i].draw();
+    }
+    requestAnimationFrame(animateParticles);
+}
+
+initParticles();
+animateParticles();
+
+// تحديث الأبعاد عند تغيير حجم الشاشة
+window.addEventListener('resize', function() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+window.addEventListener('DOMContentLoaded', function() {
+    const calendarBtn = document.getElementById('addToCalendarBtn');
+    
+    if (calendarBtn) {
+        // تفاصيل الحدث
+        const eventTitle = encodeURIComponent("💍 حفل زفاف محمد & مريم الملكي");
+        const eventLocation = encodeURIComponent("قاعة الأفراح والمؤتمرات، مدنين، تونس");
+        const eventDetails = encodeURIComponent("ننتظركم بكل حب لمشاركتنا فرحة العمر المرجو إظهار الدعوة الرقمية عند الدخول.");
+        
+        // ضبط التوقيت بصيغة UTC (تاريخ 12 سبتمبر 2026 من الساعة 19:00 إلى 23:00 بتوقيت تونس)
+        // الصيغة القياسية لـ Google: YYYYMMDDTHHMMSSZ
+        const startTime = "20260912T180000Z"; 
+        const endTime = "20260912T220000Z";
+
+        // بناء رابط جوجل كالاندر المباشر
+        const googleCalendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&dates=${startTime}/${endTime}&details=${eventDetails}&location=${eventLocation}&sf=true&output=xml`;
+        
+        // ربط الرابط بالزر
+        calendarBtn.href = googleCalendarUrl;
+    }
+});
+
+    </script>
+</body>
+</html>
